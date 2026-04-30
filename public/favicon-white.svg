@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <filter id="white-filter">
+      <!-- Turn everything non-transparent into white -->
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/>
+    </filter>
+  </defs>
+  <!-- We use a data-uri or relative path to the existing logo -->
+  <!-- Note: Favicon SVGs with external images might have CORS issues, but since it's local it should be fine -->
+  <image href="/src/assets/logo.png" x="0" y="0" width="100" height="100" filter="url(#white-filter)" />
+</svg>
