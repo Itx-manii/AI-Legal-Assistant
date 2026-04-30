@@ -6,7 +6,8 @@ import ChatService from '../services/chat.service'
 const props = defineProps<{
     currentUser?: any,
     history: any[],
-    isLoading: boolean
+    isLoading: boolean,
+    currentSessionId?: number | null
 }>()
 
 const emit = defineEmits(['logout', 'auth-required', 'auth-failure', 'load-session', 'session-deleted', 'close-mobile', 'new-chat', 'refresh-history'])

@@ -48,7 +48,7 @@ const isUploading = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
 const pendingFile = ref<File | null>(null)
 
-const emit = defineEmits(['auth-required', 'auth-failure', 'session-saved'])
+const emit = defineEmits(['auth-required', 'auth-failure', 'session-saved', 'update:sessionId'])
 
 const STORAGE_KEYS = {
     SIMPLE: 'legal_chat_simple_v2',
@@ -120,12 +120,13 @@ watch(selectedMode, (newMode) => {
 })
 
 watch(currentSessionId, (newId) => {
+    emit('update:sessionId', newId)
     if (newId) {
         localStorage.setItem(STORAGE_KEYS.SESSION_ID, newId.toString())
     } else {
         localStorage.removeItem(STORAGE_KEYS.SESSION_ID)
     }
-})
+}, { immediate: true })
 
 const handleModeChange = (mode: 'simple' | 'lawyer') => {
     if (selectedMode.value !== mode) {

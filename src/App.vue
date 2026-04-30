@@ -158,6 +158,7 @@ const handleAuthFailure = (error?: any) => {
 
 const chatInterfaceRef = ref<InstanceType<typeof ChatInterface> | null>(null)
 const sidebarRef = ref<InstanceType<typeof Sidebar> | null>(null)
+const activeSessionId = ref<number | null>(null)
 
 const handleNewChat = async () => {
     if (chatInterfaceRef.value) {
@@ -179,12 +180,12 @@ const handleLoadSession = async (sessionId: number) => {
 }
 
 const handleSessionDeleted = (id: number) => {
-    console.log(`Session delete event received for ID: ${id}. Current session: ${chatInterfaceRef.value?.currentSessionId}`);
+    console.log(`Session delete event received for ID: ${id}. Current session: ${activeSessionId.value}`);
     
     // Optimistic Update: Remove from history array
     history.value = history.value.filter(item => Number(item.id) !== Number(id));
 
-    if (chatInterfaceRef.value && Number(chatInterfaceRef.value.currentSessionId) === Number(id)) {
+    if (chatInterfaceRef.value && Number(activeSessionId.value) === Number(id)) {
         console.log('Clearing active chat because it matches the deleted session.');
         chatInterfaceRef.value.clearChat(true)
     }
@@ -248,6 +249,7 @@ const handleSessionDeleted = (id: number) => {
         :current-user="currentUser"
         :history="history"
         :is-loading="isHistoryLoading"
+        :current-session-id="activeSessionId"
         @logout="handleLogout"
         @auth-required="handleAuthRequired"
         @auth-failure="handleAuthFailure"
@@ -357,6 +359,7 @@ const handleSessionDeleted = (id: number) => {
             ref="chatInterfaceRef"
             :user-mode="userMode" 
             :is-logged-in="isLoggedIn"
+            @update:session-id="id => activeSessionId = id"
             @auth-required="handleAuthRequired"
             @auth-failure="handleAuthFailure"
             @session-saved="fetchHistory(true)"
